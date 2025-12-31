@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  page: one
+  user: one
+  access_type: 1
+
+two:
+  page: two
+  user: two
+  access_type: 1
