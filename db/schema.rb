@@ -27,7 +27,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_31_182616) do
     t.boolean "is_enc"
     t.string "title"
     t.datetime "updated_at", null: false
-    t.integer "user_id"
+    t.integer "user_id", foreign_key: { on_delete: :cascade }
     t.index ["user_id"], name: "index_pages_on_user_id"
   end
 

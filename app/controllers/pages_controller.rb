@@ -5,6 +5,7 @@ class PagesController < ApplicationController
   end
 
   def new
+    @page = Page.create(user_id: 2)
   end
 
   def show
@@ -16,12 +17,23 @@ class PagesController < ApplicationController
   end
 
   def update
-    @page = Page.find(params[:id])
+    @page = Page.find_or_create_by(id: params[:id])
+    puts "(((())))"
+    puts params
+    puts "(((())))"
+    puts @page.inspect
+    puts "(((())))"
     if @page.update(title: params[:title], contents: params[:contents])
       head :ok
     else
       head :unprocessable_entity
     end
+  end
+
+  def destroy
+    @page = Page.find(params[:id])
+    @page.destroy
+    redirect_to pages_path
   end
 
 end
