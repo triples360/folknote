@@ -1,3 +1,3 @@
 class Page < ApplicationRecord
-    has_one :access_control, dependent: :destroy
+  belongs_to :user
 end

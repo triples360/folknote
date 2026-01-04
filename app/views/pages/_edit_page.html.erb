@@ -42,11 +42,6 @@
         <button id="publishBtn" class="btn btn-primary">Publish</button>
       </div>
 
-      <div class="mt-4">
-        <h5>Published Content (HTML)</h5>
-        <pre id="output" class="bg-light p-3 small"></pre>
-      </div>
-
     </div>
   </div>
 </div>
@@ -70,7 +65,6 @@
   quill.clipboard.dangerouslyPasteHTML(content);
 
   document.getElementById('publishBtn').addEventListener('click', () => {
-    console.log(`/notes/<%= @page.id %>`);
     title = document.getElementById("page-title").innerText;
     console.log("Title:", title);
     publishPage(title, quill.root.innerHTML);

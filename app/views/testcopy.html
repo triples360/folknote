@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Quill -->
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+  <style>
+    body { background: #fafafa; }
+    #editor { background: white; min-height: 300px; }
+  </style>
+</head>
+<body>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <h2 class="mb-3">New Note</h2>
+
+      <div id="editor"></div>
+
+      <div class="d-flex justify-content-end mt-3">
+        <button id="publishBtn" class="btn btn-primary">Publish</button>
+      </div>
+
+      <div class="mt-4">
+        <h5>Published Content (HTML)</h5>
+        <pre id="output" class="bg-light p-3 small"></pre>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Scripts AFTER HTML -->
+<!-- app/views/layouts/application.html.erb -->
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.6/quill.js" defer></script>
+
+<script>
+document.addEventListener("turbo:load", () => {
+  const editorEl = document.getElementById("editor");
+  if (!editorEl) return;
+
+  const noteId = editorEl.dataset.noteId;
+  const statusEl = document.getElementById("status");
+
+  const quill = new Quill("#editor", {
+    theme: "snow",
+    placeholder: "Start writing...",
+    modules: {
+      toolbar: [
+        [{ header: [1, 2, false] }],
+        ["bold", "italic", "underline"],
+        [{ list: "ordered" }, { list: "bullet" }],
+        ["link"],
+        ["clean"]
+      ]
+    }
+  });
+
+  let autosaveTimer;
+
+  quill.on("text-change", () => {
+    statusEl.textContent = "Saving…";
+
+    clearTimeout(autosaveTimer);
+
+    autosaveTimer = setTimeout(() => {
+      saveNote(noteId, quill.root.innerHTML, statusEl);
+    }, 1000);
+  });
+});
+
+function saveNote(id, content, statusEl) {
+  fetch(`/notes/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-Token": document.querySelector("meta[name='csrf-token']").content
+    },
+    body: JSON.stringify({
+      note: { content: content }
+    })
+  })
+  .then(() => {
+    statusEl.textContent = "Saved";
+  })
+  .catch(() => {
+    statusEl.textContent = "Error saving";
+  });
+}
+
+</script>
+
+</body>
+</html>

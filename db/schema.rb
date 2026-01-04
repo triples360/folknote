@@ -10,35 +10,29 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_31_182616) do
-  create_table "access_controls", force: :cascade do |t|
-    t.integer "access_type"
-    t.datetime "created_at", null: false
-    t.integer "page_id", null: false
-    t.datetime "updated_at", null: false
-    t.integer "user_id", null: false
-    t.index ["page_id"], name: "index_access_controls_on_page_id"
-    t.index ["user_id"], name: "index_access_controls_on_user_id"
-  end
-
+ActiveRecord::Schema[8.1].define(version: 2026_01_04_055916) do
   create_table "pages", force: :cascade do |t|
     t.string "contents"
     t.datetime "created_at", null: false
     t.boolean "is_enc"
     t.string "title"
     t.datetime "updated_at", null: false
-    t.integer "user_id", foreign_key: { on_delete: :cascade }
+    t.integer "user_id", null: false
     t.index ["user_id"], name: "index_pages_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "email"
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
     t.string "name"
+    t.datetime "remember_created_at"
+    t.datetime "reset_password_sent_at"
+    t.string "reset_password_token"
     t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "access_controls", "pages"
-  add_foreign_key "access_controls", "users"
   add_foreign_key "pages", "users"
 end

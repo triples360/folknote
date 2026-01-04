@@ -1,11 +1,15 @@
 class PagesController < ApplicationController
   def index
-    @pages = Page.where(user_id: 2)
-    @user_name = User.find(2).name
+    if !user_signed_in?
+      redirect_to new_user_session_path
+      return
+    end
+    @pages = Page.where(user_id: current_user.id)
+    @user_name = current_user.name
   end
 
   def new
-    @page = Page.create(user_id: 2)
+    @page = Page.create(user_id: current_user.id, title: "New Page", contents: "")
   end
 
   def show
@@ -17,14 +21,9 @@ class PagesController < ApplicationController
   end
 
   def update
-    @page = Page.find_or_create_by(id: params[:id])
-    puts "(((())))"
-    puts params
-    puts "(((())))"
-    puts @page.inspect
-    puts "(((())))"
+    @page = Page.find(params[:id])
     if @page.update(title: params[:title], contents: params[:contents])
-      head :ok
+      redirect_to root_path(@page), notice: 'Page was successfully updated.'
     else
       head :unprocessable_entity
     end
