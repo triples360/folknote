@@ -10,6 +10,7 @@ class PagesController < ApplicationController
 
   def new
     @page = Page.create(user_id: current_user.id, title: "New Page", contents: "")
+    redirect_to edit_page_path(@page)
   end
 
   def show
